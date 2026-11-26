@@ -14,6 +14,8 @@ import PlayerVersionRepository from "../../lib/repositories/PlayerVersionReposit
 
 import type { SquadMemberSummary } from "../../viewModels/SquadMemberSummary";
 
+import { calculateOverall } from "../../lib/utils/calculateOverall";
+
 export function getStaticPaths() {
     const squads = SquadRepository.getAll();
 
@@ -51,17 +53,22 @@ const members: SquadMemberSummary[] = squad.members.map(member => {
     if (member.playerVersion !== undefined) {
         const playerVersion =
             PlayerVersionRepository.getById(member.playerVersion);
+
         if (!playerVersion) {
             return { member };
         }
+
         const player =
             PlayerRepository.getById(playerVersion.player);
+
         return {
             member,
             playerVersion,
-            player
+            player,
+            calculatedOverall: calculateOverall(playerVersion)
         };
     }
+
     if (member.playerId !== undefined) {
         const player =
             PlayerRepository.getById(member.playerId);
@@ -71,6 +78,7 @@ const members: SquadMemberSummary[] = squad.members.map(member => {
             player
         };
     }
+
     return {
         member
     };

@@ -6,4 +6,5 @@ export interface SquadMemberSummary {
     member: SquadMember;
     playerVersion?: PlayerVersion;
     player?: Player;
+    calculatedOverall?: number;
 }

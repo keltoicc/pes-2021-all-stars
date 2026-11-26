@@ -46,6 +46,10 @@ const seasons = playerVersion
                     {playerVersion.mainPosition}
                 </div>
 
+                <div class="squad-member-list-item__overall">
+                    {member.calculatedOverall}
+                </div>
+
                 <span
                     class="squad-member-list-item__arrow"
                     aria-hidden="true"
@@ -170,6 +174,15 @@ const seasons = playerVersion
 
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
+}
+
+.squad-member-list-item__overall {
+    flex-shrink: 0;
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+
+    font-variant-numeric: tabular-nums;
 }
 
 .squad-member-list-item__arrow {
