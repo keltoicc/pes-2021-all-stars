@@ -23,3 +23,5 @@ def publish_directory(directory: str) -> None:
         if file.is_file():
 
             shutil.copy2(file, destination / file.name)
+
+    shutil.rmtree(source)
